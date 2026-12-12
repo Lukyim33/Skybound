@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-18 -25 494 202">
+<defs>
+ <linearGradient id="cream" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#fffef2"/><stop offset="1" stop-color="#fff1b6"/></linearGradient>
+ <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffda1"/><stop offset=".55" stop-color="#ffd441"/><stop offset="1" stop-color="#ff9a19"/></linearGradient>
+ <g id="wind" fill-rule="evenodd">
+ <path d="M11 12L95 8Q92 61 98 83L108 66L107 99Q100 119 86 103Q76 92 77 27L32 29L31 59Q30 94 10 111L-4 97Q14 81 11 12Z"/>
+ <path d="M39 33L54 49L61 31L76 37L64 62L80 82L67 97L54 78L36 100L25 87L45 64L30 45Z"/>
+ </g>
+ <g id="isle">
+ <path d="M3 30L15 28L17 79L20 78L18 7L32 6L34 76L38 75L37 25L48 24L50 90L5 99Z"/>
+ <path d="M54 0L72 0L70 12L101 10L100 27L68 29L67 41L103 38L102 91Q102 110 75 108L67 91L81 91Q85 91 85 84L86 55L50 58Z M53 65L80 63L80 80L52 82Z"/>
+ </g>
+ <g id="wonder" fill-rule="evenodd">
+ <path d="M7 9L41 8L43 -3L62 -3L60 7L97 5L97 19L66 21Q77 30 101 31L93 44Q65 42 52 29Q42 43 13 47L4 34Q26 31 36 22L7 24Z"/>
+ <path d="M0 49L106 43L105 59L95 60L96 94Q96 110 67 108L60 94L12 97L11 69L66 65L67 91Q77 93 77 87L77 61L1 66ZM29 79L29 85L50 84L50 77Z"/>
+ </g>
+ <g id="journey">
+ <path d="M10 5L29 1L35 16L46 15L45 32L25 34L25 42L44 40L45 89Q44 109 23 107L18 91L26 91Q30 91 30 84L30 57L25 58Q24 93 11 108L-2 96Q11 75 9 35L1 36L0 19L15 18Z"/>
+ <path d="M57 -2L76 1L72 10L105 8L104 25L62 27L54 38L41 30Z"/>
+ <path d="M48 46L94 28L104 42L83 50L85 60L98 50L110 64L91 77Q97 90 110 96L97 110Q74 95 69 56L65 58L66 86L74 81L79 96L50 110Z"/>
+ </g>
+ <g id="type" transform="skewX(-7)">
+ <use xlink:href="#wind" transform="translate(13 2) rotate(-4 50 54)"/><use xlink:href="#isle" transform="translate(125 -2) rotate(1 50 54)"/>
+ <use xlink:href="#wonder" transform="translate(234 0) rotate(-3 50 54)"/><use xlink:href="#journey" transform="translate(346 -3) rotate(4 50 54)"/>
+ </g>
+ <path id="spark" d="M0 -24L6 -7L22 0L6 6L0 24L-6 6L-22 0L-6 -7Z"/>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <use xlink:href="#type" fill="#103961" stroke="#103961" stroke-width="13" transform="translate(0 10)"/>
+ <use xlink:href="#type" fill="#193f70" stroke="#193f70" stroke-width="13"/>
+ <use xlink:href="#type" fill="#63c6df" stroke="#63c6df" stroke-width="2" transform="translate(0 5)"/>
+ <use xlink:href="#type" fill="url(#cream)" stroke="#fff" stroke-width="1.4"/>
+ <use xlink:href="#spark" transform="translate(117 10) scale(.94)" fill="url(#sun)" stroke="#173e6a" stroke-width="5"/>
+ <use xlink:href="#spark" transform="translate(446 96) scale(.75)" fill="url(#sun)" stroke="#16375f" stroke-width="6"/>
+ <use xlink:href="#spark" transform="translate(0 54) scale(.56)" fill="url(#sun)" stroke="#173e6a" stroke-width="7"/>
+ <g transform="translate(223 156)">
+ <path d="M-130 -12L-181 -12L-161 -4L-132 -4M-128 2L-162 2L-148 9L-130 9M130 -12L181 -12L161 -4L132 -4M128 2L162 2L148 9L130 9" fill="#ffe060" stroke="#164675" stroke-width="6" paint-order="stroke"/>
+ <text x="4" y="8" text-anchor="middle" font-family="Arial Black,Segoe UI Black,Arial,sans-serif" font-size="29" font-weight="1000" letter-spacing="7" fill="url(#sun)" stroke="#164675" stroke-width="8" paint-order="stroke">SKYBOUND</text>
+ </g>
+</g></svg>

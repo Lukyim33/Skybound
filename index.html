@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>风屿奇旅 · SKYBOUND</title>
+<link rel="stylesheet" href="game/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-small" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.6Q6 2 8.3 3.4l12.2 7.2q2.1 1.4 0 2.8L8.3 20.6Q6 22 6 19.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M7.6 8a4.42 4.05 0 1 1 7.7 2.9c-2.1 1.8-3.3 1.8-3.3 4M12 19.7v.2" stroke-width="3.1"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15"/></symbol>
+<symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 29C12 25 2 19 2 11S11 0 16 7C21 0 30 3 30 11S20 25 16 29Z" fill="currentColor" stroke="#fff5df" stroke-width="2.1"/><path d="M7 11q0-3 3-3" stroke="white" stroke-width="2.4"/></symbol>
+<symbol id="i-coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#ffac0f" stroke="#ffeb79" stroke-width="4"/><path d="M16 6 19 13 24 16 19 19 16 26 13 19 8 16 13 13Z" fill="#fffca4" stroke="none"/></symbol>
+<symbol id="i-star" viewBox="0 0 32 32"><path d="M16 2 20.7 11 30.5 12.5 23.2 19.5 25 29 16 24.6 7 29 8.8 19.5 1.5 12.5 11.3 11Z" fill="currentColor" stroke="#fff3ab" stroke-width="2.3"/><path d="M16 9 18 14 22.4 15.2 18 17 16 21 14 17 10 15.2 14 14Z" fill="#ffffd3" stroke="none"/></symbol>
+<symbol id="i-switch" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3l15 5-15 5" fill="currentColor"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .7 7"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11M5 9v12h5v-7h4v7h5V9"/></symbol>
+</defs></svg>
+<main id="app">
+<canvas id="view" aria-label="风屿奇旅 3D 场景"></canvas>
+<canvas id="pixel" width="640" height="360" hidden aria-label="像素小关卡"></canvas>
+<div id="shade"></div>
+<div id="home" hidden>
+ <div class="branding"><img src="game/title.svg" draggable="false" alt="风屿奇旅 SKYBOUND">
+ <nav><button class="cta gold" id="start"><i data-i="play"></i><span>开始冒险</span></button>
+ <button class="cta" id="map"><i data-i="map"></i>关卡选择</button></nav>
+ </div>
+</div>
+<div id="hud" hidden>
+ <div id="stats"><div id="hp"></div><div class="stat"><i data-i="coin"></i><span id="money">00</span></div><div class="stat"><i data-i="star"></i><span id="stars">0 / 3</span></div></div>
+ <div class="location"><b id="loc"></b><div id="track"><div id="meter"></div></div><i data-i="flag"></i></div>
+ <div id="prompt" hidden></div>
+ <div id="guide" hidden></div>
+ <div id="dash"><i></i></div>
+</div>
+<div id="tools">
+ <button class="switch" id="switch" hidden><i data-i="switch"></i><span>2D</span></button>
+ <button id="help" class="round" aria-label="游戏指南" title="游戏指南"><i data-i="help"></i></button>
+ <button id="sound" class="round" aria-label="声音" title="声音（M）"><i data-i="sound"></i></button>
+ <button id="full" class="round" aria-label="全屏" title="全屏（F）"><i data-i="full"></i></button>
+ <button id="pause" class="round" hidden aria-label="暂停" title="暂停（Esc）"><i data-i="pause"></i></button>
+</div>
+<div id="touch" hidden>
+ <div id="stick"><i></i></div>
+ <button id="rush">冲刺</button><button id="hop">跳跃</button>
+</div>
+<div id="notify" hidden></div>
+<div id="flash"></div>
+<div id="modal" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+<div id="curtain"></div>
+<div id="load"><i data-i="star"></i><strong>风屿奇旅</strong><p>正在准备起飞…</p></div>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="game/art.js"></script><script src="game/hero.js"></script>
+<script src="game/world.js"></script><script src="game/music.js"></script>
+<script src="game/pixel.js"></script><script src="game/main.js"></script>
+</body>
+</html>
